@@ -59,6 +59,7 @@
     query: "",
     viewAll: false,
     expanded: new Set(),
+    defaultExpandedSubject: null,
     activeFile: null,
     viewerPushed: false,
     lastFocused: null,
@@ -74,6 +75,23 @@
     PS: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M18 5H7l6 7-6 7h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     PCE: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
     IC: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9h6M9 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  };
+  const PRACTICAL_FOLDER_DESCRIPTIONS = {
+    "DS/Practical/P1": "Pointers & Stack",
+    "DS/Practical/P2": "Infix, Postfix & Queue",
+    "DS/Practical/P3": "Singly & Doubly Linked List",
+    "DS/Practical/PBL2": "PBL Project Files",
+  };
+  const SOURCE_LANGUAGES = {
+    c: "C",
+    cc: "C++",
+    cpp: "C++",
+    cxx: "C++",
+    java: "Java",
+    js: "JavaScript",
+    py: "Python",
+    sql: "SQL",
+    ts: "TypeScript",
   };
 
   const LARGE_WARN_BYTES = 10 * 1024 * 1024;
@@ -93,12 +111,20 @@
 
   const els = {
     themeToggle: document.getElementById("theme-toggle"),
+    themeIconMoon: document.getElementById("theme-icon-moon"),
+    themeIconSun: document.getElementById("theme-icon-sun"),
+    searchToggle: document.getElementById("search-toggle"),
+    searchField: document.getElementById("search-field"),
+    homeTab: document.getElementById("tab-home"),
+    subjectsTab: document.getElementById("tab-subjects"),
+    searchTab: document.getElementById("tab-search"),
     searchInput: document.getElementById("search-input"),
     searchClear: document.getElementById("search-clear"),
     quickChips: document.getElementById("quick-chips"),
     filtersOpen: document.getElementById("filters-open"),
     filtersBadge: document.getElementById("filters-badge"),
     resultCount: document.getElementById("result-count"),
+    subjectCount: document.getElementById("subject-count"),
     shareView: document.getElementById("share-view"),
     homeView: document.getElementById("home-view"),
     homeHeading: document.getElementById("home-heading"),
@@ -176,6 +202,7 @@
     state.viewAll = params.get("view") === "all";
     const openParam = params.get("open") || "";
     state.expanded = new Set(openParam ? openParam.split(",").filter(Boolean) : []);
+    state.defaultExpandedSubject = null;
     state.activeFile = params.get("file") || null;
 
     if (state.loaded) normalizeParams();
@@ -334,9 +361,9 @@
     return last;
   }
 
-  function buildItemRow(item, tokens, showSubject = true) {
+  function buildItemRow(item, tokens, showSubject = true, folderStyle = false) {
     const li = document.createElement("li");
-    li.className = "item";
+    li.className = folderStyle ? "item item--folder-file" : "item";
 
     const link = document.createElement("a");
     link.className = "item__link";
@@ -361,10 +388,24 @@
     const title = document.createElement("span");
     title.className = "item__title";
     appendHighlighted(title, item.title, tokens);
-    link.appendChild(title);
+    if (folderStyle) {
+      const fileType = document.createElement("span");
+      fileType.className = "folder-file__type";
+      fileType.textContent = item.ext.toUpperCase();
+      link.append(fileType, title);
+    } else {
+      link.appendChild(title);
+    }
 
     const meta = document.createElement("div");
     meta.className = "item__meta";
+
+    if (folderStyle) {
+      meta.classList.add("item__meta--folder-file");
+      meta.textContent = `${formatBytes(item.sizeBytes)} ›`;
+      li.append(link, meta);
+      return li;
+    }
 
     if (showSubject) {
       const subjBadge = document.createElement("span");
@@ -452,6 +493,9 @@
           state.query = state.query.trim().toLowerCase() === chip.query ? "" : chip.query;
           els.searchInput.value = state.query;
           els.searchClear.hidden = state.query.length === 0;
+          els.searchField.hidden = false;
+          els.searchToggle.setAttribute("aria-expanded", "true");
+          els.searchTab.setAttribute("aria-expanded", "true");
           update();
         });
         els.quickChips.appendChild(btn);
@@ -501,8 +545,9 @@
         <span class="subject-card__icon" aria-hidden="true">${icon}</span>
         <span class="subject-card__body">
           <span class="subject-card__name">${subj.name}</span>
-          <span class="subject-card__count">${subj.count} ${subj.count === 1 ? "material" : "materials"} · ${subj.code}</span>
+          <span class="subject-card__code">${subj.code}</span>
         </span>
+        <span class="subject-card__count">${subj.count}</span>
         <span class="subject-card__chev" aria-hidden="true">›</span>
       `;
       btn.addEventListener("click", () => {
@@ -510,12 +555,14 @@
         state.category = "ALL";
         state.viewAll = false;
         state.expanded.clear();
+        state.defaultExpandedSubject = null;
         update("subject");
       });
       els.subjectGrid.appendChild(btn);
     }
 
     els.browseAll.hidden = state.items.length === 0;
+    els.subjectCount.textContent = `${state.subjects.length} courses`;
   }
 
   function renderTypeStrip(subjectId) {
@@ -607,33 +654,69 @@
     }
 
     const sortedKeys = Array.from(groups.keys()).sort((a, b) => collator.compare(a, b));
-    for (const key of sortedKeys) {
-      const items = groups.get(key);
+    if (state.defaultExpandedSubject !== subj.id) {
+      if (state.expanded.size === 0) {
+        const firstPracticalKey = sortedKeys.find((key) => key.startsWith("Practical/"));
+        if (firstPracticalKey) state.expanded.add(firstPracticalKey);
+      }
+      state.defaultExpandedSubject = subj.id;
+    }
+
+    const appendGroup = (key, items, parent, practical = false) => {
       const isOpen = state.expanded.has(key);
 
       const section = document.createElement("div");
-      section.className = "folder-group";
+      section.className = practical ? "folder-group folder-group--practical" : "folder-group";
 
       const toggle = document.createElement("button");
       toggle.type = "button";
       toggle.className = "folder-group__toggle";
       toggle.setAttribute("aria-expanded", String(isOpen));
+      const listId = `folder-${subj.id}-${key.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
+      toggle.setAttribute("aria-controls", listId);
+      let icon = null;
 
-      const labelSpan = document.createElement("span");
-      labelSpan.className = "folder-group__label";
-      labelSpan.textContent = getGroupLabel(key, subj.id);
+      if (practical) {
+        icon = document.createElement("span");
+        icon.className = `folder-group__icon${isOpen ? " is-open" : ""}${key.endsWith("PBL2") ? " is-project" : ""}`;
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 
-      const rightSpan = document.createElement("span");
-      rightSpan.className = "folder-group__meta";
-      rightSpan.innerHTML = `<span class="folder-group__count">${items.length}</span><span class="folder-group__chev" aria-hidden="true">›</span>`;
+        const body = document.createElement("span");
+        body.className = "folder-group__body";
 
-      toggle.append(labelSpan, rightSpan);
+        const label = document.createElement("span");
+        label.className = "folder-group__title";
+        label.textContent = getGroupLabel(key, subj.id);
+
+        const summary = document.createElement("span");
+        summary.className = "folder-group__summary";
+        const description = PRACTICAL_FOLDER_DESCRIPTIONS[`${subj.id}/${key}`];
+        const countLabel = `${items.length} ${items.length === 1 ? "file" : "files"}`;
+        summary.textContent = description ? `${description} · ${countLabel}` : countLabel;
+        body.append(label, summary);
+
+        const rightSpan = document.createElement("span");
+        rightSpan.className = "folder-group__meta";
+        rightSpan.innerHTML = `<span class="folder-group__chev" aria-hidden="true">›</span>`;
+        toggle.append(icon, body, rightSpan);
+      } else {
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "folder-group__label";
+        labelSpan.textContent = getGroupLabel(key, subj.id);
+
+        const rightSpan = document.createElement("span");
+        rightSpan.className = "folder-group__meta";
+        rightSpan.innerHTML = `<span class="folder-group__count">${items.length}</span><span class="folder-group__chev" aria-hidden="true">›</span>`;
+        toggle.append(labelSpan, rightSpan);
+      }
 
       const ul = document.createElement("ul");
-      ul.className = "item-list folder-group__list";
+      ul.className = practical ? "item-list folder-group__list folder-group__list--files" : "item-list folder-group__list";
+      ul.id = listId;
       ul.hidden = !isOpen;
       for (const item of items) {
-        ul.appendChild(buildItemRow(item, [], false));
+        ul.appendChild(buildItemRow(item, [], false, practical));
       }
 
       toggle.addEventListener("click", () => {
@@ -642,11 +725,52 @@
         else state.expanded.delete(key);
         toggle.setAttribute("aria-expanded", String(nextOpen));
         ul.hidden = !nextOpen;
+        if (icon) icon.classList.toggle("is-open", nextOpen);
         syncUrlParams();
       });
 
       section.append(toggle, ul);
-      els.groupList.appendChild(section);
+      parent.appendChild(section);
+    };
+
+    for (const key of sortedKeys.filter((groupKey) => !groupKey.startsWith("Practical/"))) {
+      appendGroup(key, groups.get(key), els.groupList);
+    }
+
+    const practicalKeys = sortedKeys.filter((key) => key.startsWith("Practical/"));
+    if (practicalKeys.length > 0) {
+      const practicalSection = document.createElement("section");
+      practicalSection.className = "folder-section";
+      practicalSection.setAttribute("aria-labelledby", `practical-folders-${subj.id}`);
+
+      const header = document.createElement("div");
+      header.className = "folder-section__header";
+
+      const heading = document.createElement("h3");
+      heading.className = "folder-section__heading";
+      heading.id = `practical-folders-${subj.id}`;
+      heading.textContent = "Practical Folders";
+
+      const languageLabel = document.createElement("span");
+      languageLabel.className = "folder-section__languages";
+      const languages = [];
+      for (const key of practicalKeys) {
+        for (const item of groups.get(key)) {
+          const language = SOURCE_LANGUAGES[item.ext];
+          if (language && !languages.includes(language)) languages.push(language);
+        }
+      }
+      languageLabel.textContent = languages.join(" / ") || "Files";
+      header.append(heading, languageLabel);
+
+      const practicalList = document.createElement("div");
+      practicalList.className = "folder-section__groups";
+      practicalSection.append(header, practicalList);
+
+      for (const key of practicalKeys) {
+        appendGroup(key, groups.get(key), practicalList, true);
+      }
+      els.groupList.appendChild(practicalSection);
     }
   }
 
@@ -750,6 +874,7 @@
       state.subject = "ALL";
       state.viewAll = true;
       state.expanded.clear();
+      state.defaultExpandedSubject = null;
       update();
     });
     for (const s of state.subjects) {
@@ -757,6 +882,7 @@
         state.subject = val;
         state.viewAll = false;
         state.expanded.clear();
+        state.defaultExpandedSubject = null;
         update();
       });
     }
@@ -1086,9 +1212,25 @@
             }
           }
           if (visibleSet.size > 0) {
-            session.currentPage = Math.min(...visibleSet);
-            updateNavState();
-            recycleFarPages(session.currentPage);
+            const rootRect = pagesEl.getBoundingClientRect();
+            let currentPage = 0;
+            let maxVisibleHeight = 0;
+            for (const pageNum of visibleSet) {
+              const rect = pageEls[pageNum - 1].getBoundingClientRect();
+              const visibleHeight = Math.max(
+                0,
+                Math.min(rect.bottom, rootRect.bottom) - Math.max(rect.top, rootRect.top)
+              );
+              if (visibleHeight > maxVisibleHeight) {
+                currentPage = pageNum;
+                maxVisibleHeight = visibleHeight;
+              }
+            }
+            if (currentPage > 0) {
+              session.currentPage = currentPage;
+              updateNavState();
+              recycleFarPages(currentPage);
+            }
           }
         },
         { root: pagesEl, rootMargin: "350px 0px", threshold: 0.05 }
@@ -1577,6 +1719,7 @@
     state.query = "";
     state.viewAll = false;
     state.expanded.clear();
+    state.defaultExpandedSubject = null;
     els.searchInput.value = "";
     els.searchClear.hidden = true;
     update();
@@ -1619,6 +1762,14 @@
       if (focusView === "results") els.resultsHeading.focus();
     }
 
+    const activeTab = view === "home" ? els.homeTab : state.query ? els.searchTab : els.subjectsTab;
+    for (const tab of [els.homeTab, els.subjectsTab, els.searchTab]) {
+      const active = tab === activeTab;
+      tab.classList.toggle("is-active", active);
+      if (active) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
+    }
+
     updateFilterControls(view, filtered.length);
   }
 
@@ -1626,6 +1777,12 @@
     if (els.themeToggle) {
       const saved = window.localStorage.getItem("gec-theme");
       if (saved === "light") document.documentElement.dataset.theme = "light";
+      const updateThemeIcon = () => {
+        const isLight = document.documentElement.dataset.theme === "light";
+        els.themeIconMoon.hidden = isLight;
+        els.themeIconSun.hidden = !isLight;
+      };
+      updateThemeIcon();
       els.themeToggle.addEventListener("click", () => {
         const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
         if (next === "light") {
@@ -1634,8 +1791,48 @@
           delete document.documentElement.dataset.theme;
         }
         window.localStorage.setItem("gec-theme", next);
+        updateThemeIcon();
       });
     }
+
+    const setSearchOpen = (open) => {
+      els.searchField.hidden = !open;
+      els.searchToggle.setAttribute("aria-expanded", String(open));
+      els.searchToggle.setAttribute("aria-label", open ? "Close search" : "Open search");
+      els.searchTab.setAttribute("aria-expanded", String(open));
+      if (open) els.searchInput.focus();
+    };
+    const toggleSearch = () => {
+      if (!els.searchField.hidden && state.query.trim()) {
+        els.searchInput.focus();
+        return;
+      }
+      setSearchOpen(els.searchField.hidden);
+    };
+    els.searchToggle.addEventListener("click", toggleSearch);
+    els.searchTab.addEventListener("click", toggleSearch);
+
+    const showHome = (focusSubjects = false) => {
+      state.subject = "ALL";
+      state.category = "ALL";
+      state.sort = "default";
+      state.query = "";
+      state.viewAll = false;
+      state.expanded.clear();
+      state.defaultExpandedSubject = null;
+      window.clearTimeout(searchTimer);
+      els.searchInput.value = "";
+      els.searchClear.hidden = true;
+      setSearchOpen(false);
+      update(focusSubjects ? "home" : null);
+      if (focusSubjects) {
+        els.homeHeading.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+    els.homeTab.addEventListener("click", () => showHome());
+    els.subjectsTab.addEventListener("click", () => showHome(true));
 
     els.searchInput.addEventListener("input", () => {
       state.query = els.searchInput.value;
@@ -1664,6 +1861,7 @@
       state.subject = "ALL";
       state.category = "ALL";
       state.expanded.clear();
+      state.defaultExpandedSubject = null;
       update("home");
     });
 

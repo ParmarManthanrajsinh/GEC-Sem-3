@@ -24,55 +24,48 @@
 
     <header class="topbar" role="banner">
       <div class="container topbar__inner">
-        <a href="./" class="topbar__brand" aria-label="GEC Sem-3 Home">
-          <svg class="topbar__logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-            <path d="M3 19V5l9 7 9-7v14l-4.5-3.5v-4.2L12 14.8l-4.5-3.5v4.2z" fill="currentColor" />
+        <a href="#main-index" class="topbar__back">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M12.5 15L7.5 10l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <span class="topbar__meta">GEC Rajkot · GTU 2025–26 · B.E. SEM 3 · CE</span>
+          <span>Archive</span>
         </a>
         <div class="topbar__actions">
+          <button id="search-toggle" class="btn btn--icon topbar__search" type="button" aria-label="Open search" aria-expanded="false" aria-controls="search-field">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+              <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="M13.5 13.5L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
           <button id="theme-toggle" class="btn btn--icon topbar__theme" type="button" aria-label="Toggle light or dark theme">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <svg id="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
               <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" fill="currentColor" />
+            </svg>
+            <svg id="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" hidden>
+              <circle cx="12" cy="12" r="4" fill="currentColor" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l-1.41 1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
             </svg>
           </button>
         </div>
       </div>
     </header>
 
-    <section class="hero" aria-label="Archive introduction">
+    <section class="hero" aria-labelledby="archive-heading">
       <div class="container hero__inner">
         <div class="hero__copy">
-          <h1 class="hero__title">
-            <a href="./" class="hero__home">
-              <span class="hero__line">Sem-3</span>
-              <span class="hero__line"><span class="accent-word">Study</span> Archive</span>
-            </a>
-          </h1>
+          <p class="hero__meta">GEC Rajkot · GTU 2025–26 · CE</p>
+          <h1 id="archive-heading" class="hero__title">Sem-3 <span class="accent-word">Study</span> Archive</h1>
           <p class="hero__lede">
             Syllabi, unit notes, formula sheets, and practicals — ready to view or download on your phone.
           </p>
-          <span class="hero__rule" aria-hidden="true"></span>
         </div>
-
-        <svg class="hero__art" viewBox="0 0 180 180" width="150" height="150" aria-hidden="true" focusable="false">
-          <rect x="26" y="14" width="136" height="148" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.5" />
-          <path d="M34 128 L52 96 L70 128 Z M66 128 L86 88 L108 128 Z M102 128 L122 94 L144 128 Z" fill="currentColor" fill-opacity="0.08" />
-          <circle cx="132" cy="44" r="12" fill="currentColor" fill-opacity="0.18" />
-          <circle cx="135" cy="41" r="10" fill="var(--color-paper)" fill-opacity="0.65" />
-          <path d="M62 152 C62 134, 68 120, 74 114 L72 98 L80 105 L88 105 L96 98 L94 114 C100 122, 102 136, 98 152 Z" fill="currentColor" fill-opacity="0.55" />
-          <path d="M98 150 C112 150, 120 142, 118 134" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
-          <rect x="16" y="152" width="156" height="8" rx="2" fill="currentColor" fill-opacity="0.18" />
-          <rect x="122" y="138" width="34" height="7" rx="1" fill="currentColor" fill-opacity="0.22" />
-          <rect x="126" y="145" width="30" height="7" rx="1" fill="currentColor" fill-opacity="0.14" />
-        </svg>
       </div>
     </section>
 
     <main id="main-index" class="container main-content">
       <div class="controls" role="search" aria-label="Search and filter materials">
         <div class="search-row">
-          <div class="search-field">
+          <div id="search-field" class="search-field" hidden>
             <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
               <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" />
               <path d="M13.5 13.5L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
@@ -104,22 +97,7 @@
               </svg>
             </button>
           </div>
-          <button id="filters-open" class="btn btn--secondary filters-open" type="button" aria-haspopup="dialog">
-            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
-              <path
-                d="M3 4h14l-5.5 6.2V15l-3 1.5v-6.3L3 4z"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <span>Filters</span>
-            <span id="filters-badge" class="filters-badge" hidden>0</span>
-          </button>
         </div>
-
-        <div id="quick-chips" class="quick-chips" role="group" aria-label="Quick searches"></div>
 
         <div class="view-meta">
           <span class="view-meta__left">
@@ -129,11 +107,20 @@
             </svg>
             <span id="result-count" class="view-meta__count" aria-live="polite">Loading index…</span>
           </span>
-          <button id="share-view" class="btn btn--link share-btn" type="button">
-            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false">
+        </div>
+
+        <div class="archive-actions">
+          <button id="browse-all" class="btn btn--primary browse-all" type="button" hidden>Browse all</button>
+          <button id="filters-open" class="btn btn--icon filters-open" type="button" aria-label="Open filters" aria-haspopup="dialog">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+              <path d="M3 4h14l-5.5 6.2V15l-3 1.5v-6.3L3 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+            <span id="filters-badge" class="filters-badge" hidden>0</span>
+          </button>
+          <button id="share-view" class="btn btn--icon share-btn" type="button" aria-label="Share view">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
               <path d="M10 3v9M6.5 6.5 10 3l3.5 3.5M4.5 12.5v3a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <span>Share view</span>
           </button>
         </div>
       </div>
@@ -146,13 +133,14 @@
           <div id="recent-list" class="recent-strip__list"></div>
         </div>
         <div class="view__head">
-          <h2 id="home-heading" class="view-heading view-heading--accent" tabindex="-1">Subjects</h2>
-          <p class="view__intro">Pick a subject to browse its notes, practicals, and exam papers.</p>
+          <h2 id="home-heading" class="view-heading view-heading--label" tabindex="-1">Subjects</h2>
+          <span id="subject-count" class="subject-count">6 courses</span>
         </div>
         <div id="subject-grid" class="subject-grid" aria-busy="true"></div>
-        <button id="browse-all" class="btn btn--ghost browse-all" type="button" hidden>
-          Browse all materials
-        </button>
+        <section class="quick-filters" aria-labelledby="quick-filters-heading">
+          <h3 id="quick-filters-heading" class="quick-filters__heading">Quick filters</h3>
+          <div id="quick-chips" class="quick-chips" role="group" aria-label="Quick searches"></div>
+        </section>
       </section>
 
       <section id="subject-view" class="view" aria-labelledby="subject-heading" hidden>
@@ -204,6 +192,36 @@
         </div>
       </div>
     </footer>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <div class="bottom-nav__inner">
+        <button id="tab-home" class="bottom-nav__item is-active" type="button" aria-current="page">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+          <span>Home</span>
+        </button>
+        <button id="tab-subjects" class="bottom-nav__item" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M4 5h16M4 12h16M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>Subjects</span>
+        </button>
+        <button id="tab-search" class="bottom-nav__item" type="button" aria-expanded="false" aria-controls="search-field">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M15.5 15.5L20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>Search</span>
+        </button>
+        <a class="bottom-nav__item" href="https://github.com/ParmarManthanrajsinh/GEC-Sem-3" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">
+            <path fill="currentColor" fill-rule="evenodd" d="M10 2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.36c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.72 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 10 2Z" clip-rule="evenodd" />
+          </svg>
+          <span>Repo</span>
+        </a>
+      </div>
+    </nav>
 
     <dialog id="filters-dialog" class="sheet" aria-labelledby="filters-title">
       <div class="sheet-grab" aria-hidden="true"></div>
