@@ -58,6 +58,7 @@
     sort: "default",
     query: "",
     viewAll: false,
+    filterDraft: null,
     expanded: new Set(),
     defaultExpandedSubject: null,
     activeFile: null,
@@ -287,14 +288,14 @@
     return total;
   }
 
-  function sortItems(items, hasQuery) {
-    if (state.sort === "name") {
+  function sortItems(items, hasQuery, sort = state.sort) {
+    if (sort === "name") {
       return [...items].sort((a, b) => collator.compare(a.title, b.title));
     }
-    if (state.sort === "size-asc") {
+    if (sort === "size-asc") {
       return [...items].sort((a, b) => a.sizeBytes - b.sizeBytes || collator.compare(a.title, b.title));
     }
-    if (state.sort === "size-desc") {
+    if (sort === "size-desc") {
       return [...items].sort((a, b) => b.sizeBytes - a.sizeBytes || collator.compare(a.title, b.title));
     }
     if (hasQuery) {
@@ -303,12 +304,12 @@
     return items;
   }
 
-  function getFilteredItems() {
+  function getFilteredItems(filters = state) {
     const tokens = tokenizeQuery(state.query);
     const out = [];
     for (const item of state.items) {
-      if (state.subject !== "ALL" && item.subject !== state.subject) continue;
-      if (state.category !== "ALL" && item.category !== state.category) continue;
+      if (filters.subject !== "ALL" && item.subject !== filters.subject) continue;
+      if (filters.category !== "ALL" && item.category !== filters.category) continue;
       if (tokens.length > 0) {
         const s = scoreItem(item, tokens);
         if (s === 0) continue;
@@ -317,7 +318,7 @@
         out.push(item);
       }
     }
-    return sortItems(out, tokens.length > 0);
+    return sortItems(out, tokens.length > 0, filters.sort);
   }
 
   function appendHighlighted(parent, text, tokens) {
@@ -829,7 +830,16 @@
     els.resultsList.appendChild(frag);
   }
 
-  function updateFilterControls(view, filteredCount) {
+  function updateFilterSummaries(filters) {
+    const subject = state.subjects.find((entry) => entry.id === filters.subject);
+    const sort = SORTS.find((entry) => entry.id === filters.sort);
+    document.getElementById("filter-subject-summary").textContent = subject ? subject.id : "All subjects";
+    document.getElementById("filter-categories-summary").textContent =
+      filters.category === "ALL" ? "All types" : filters.category;
+    document.getElementById("filter-sorts-summary").textContent = sort ? sort.label : "Default order";
+  }
+
+  function updateFilterControls(filteredCount) {
     let activeCount = 0;
     if (state.subject !== "ALL") activeCount++;
     if (state.category !== "ALL") activeCount++;
@@ -839,20 +849,28 @@
     els.filtersBadge.hidden = activeCount === 0;
 
     if (els.filtersDialog.open || state.filtersBuilt) {
+      const filters = state.filterDraft || state;
       for (const btn of els.filterSubjects.querySelectorAll("button")) {
-        btn.setAttribute("aria-pressed", String(btn.dataset.val === state.subject));
+        btn.setAttribute("aria-pressed", String(btn.dataset.val === filters.subject));
       }
       for (const btn of els.filterCategories.querySelectorAll("button")) {
-        btn.setAttribute("aria-pressed", String(btn.dataset.val === state.category));
+        btn.setAttribute("aria-pressed", String(btn.dataset.val === filters.category));
       }
       for (const btn of els.filterSorts.querySelectorAll("button")) {
-        btn.setAttribute("aria-pressed", String(btn.dataset.val === state.sort));
+        btn.setAttribute("aria-pressed", String(btn.dataset.val === filters.sort));
       }
-      if (view === "home") {
-        els.filtersApply.textContent = "Done";
-      } else {
-        els.filtersApply.textContent = `Show ${filteredCount} ${filteredCount === 1 ? "result" : "results"}`;
-      }
+      updateFilterSummaries(filters);
+
+      const draftChanged =
+        state.filterDraft &&
+        (filters.subject !== state.subject ||
+          filters.category !== state.category ||
+          filters.sort !== state.sort ||
+          filters.viewAll !== state.viewAll);
+      const count = state.filterDraft ? getFilteredItems(filters).length : filteredCount;
+      els.filtersApply.textContent = draftChanged
+        ? `Show ${count} ${count === 1 ? "result" : "results"}`
+        : "Done";
     }
   }
 
@@ -860,45 +878,37 @@
     if (state.filtersBuilt) return;
     state.filtersBuilt = true;
 
-    const addOption = (container, val, label, onPick) => {
+    const addOption = (container, val, label, key) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "chip chip--sm";
       btn.dataset.val = val;
+      btn.setAttribute("aria-pressed", "false");
       btn.textContent = label;
-      btn.addEventListener("click", () => onPick(val));
+      btn.addEventListener("click", () => {
+        if (!state.filterDraft) return;
+        if (key === "subject") {
+          state.filterDraft.subject = val;
+          state.filterDraft.viewAll = val === "ALL";
+        } else {
+          state.filterDraft[key] = val;
+        }
+        updateFilterControls(getFilteredItems(state.filterDraft).length);
+      });
       container.appendChild(btn);
     };
 
-    addOption(els.filterSubjects, "ALL", "All subjects", () => {
-      state.subject = "ALL";
-      state.viewAll = true;
-      state.expanded.clear();
-      state.defaultExpandedSubject = null;
-      update();
-    });
+    addOption(els.filterSubjects, "ALL", "All subjects", "subject");
     for (const s of state.subjects) {
-      addOption(els.filterSubjects, s.id, s.id, (val) => {
-        state.subject = val;
-        state.viewAll = false;
-        state.expanded.clear();
-        state.defaultExpandedSubject = null;
-        update();
-      });
+      addOption(els.filterSubjects, s.id, s.id, "subject");
     }
 
     for (const cat of CATEGORIES) {
-      addOption(els.filterCategories, cat, cat === "ALL" ? "All types" : cat, (val) => {
-        state.category = val;
-        update();
-      });
+      addOption(els.filterCategories, cat, cat === "ALL" ? "All types" : cat, "category");
     }
 
     for (const s of SORTS) {
-      addOption(els.filterSorts, s.id, s.label, (val) => {
-        state.sort = val;
-        update();
-      });
+      addOption(els.filterSorts, s.id, s.label, "sort");
     }
   }
 
@@ -1770,7 +1780,7 @@
       else tab.removeAttribute("aria-current");
     }
 
-    updateFilterControls(view, filtered.length);
+    updateFilterControls(filtered.length);
   }
 
   function bindEvents() {
@@ -1872,18 +1882,62 @@
     els.filtersOpen.addEventListener("click", () => {
       if (!state.loaded) return;
       buildFiltersSheet();
-      updateFilterControls(getActiveView(), getActiveView() === "home" ? state.items.length : getFilteredItems().length);
+      state.filterDraft = {
+        subject: state.subject,
+        category: state.category,
+        sort: state.sort,
+        viewAll: state.viewAll,
+      };
+      updateFilterControls(getFilteredItems(state.filterDraft).length);
       els.filtersDialog.showModal();
     });
 
-    const closeFilters = () => {
+    const closeFilters = (applyDraft = false) => {
+      if (applyDraft && state.filterDraft) {
+        const subjectChanged = state.subject !== state.filterDraft.subject;
+        state.subject = state.filterDraft.subject;
+        state.category = state.filterDraft.category;
+        state.sort = state.filterDraft.sort;
+        state.viewAll =
+          state.filterDraft.viewAll ||
+          (state.filterDraft.subject === "ALL" &&
+            state.filterDraft.category === "ALL" &&
+            state.filterDraft.sort !== "default");
+        if (subjectChanged) {
+          state.expanded.clear();
+          state.defaultExpandedSubject = null;
+        }
+        state.filterDraft = null;
+        update();
+      } else {
+        state.filterDraft = null;
+        updateFilterControls(getFilteredItems().length);
+      }
       if (els.filtersDialog.open) els.filtersDialog.close();
       els.filtersOpen.focus();
     };
 
-    els.filtersClose.addEventListener("click", closeFilters);
-    els.filtersApply.addEventListener("click", closeFilters);
-    els.filtersReset.addEventListener("click", () => resetAll(true));
+    for (const toggle of els.filtersDialog.querySelectorAll(".filter-group__toggle")) {
+      toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        panel.hidden = expanded;
+      });
+    }
+
+    els.filtersClose.addEventListener("click", () => closeFilters(false));
+    els.filtersApply.addEventListener("click", () => closeFilters(true));
+    els.filtersReset.addEventListener("click", () => {
+      if (!state.filterDraft) return;
+      state.filterDraft = {
+        subject: "ALL",
+        category: "ALL",
+        sort: "default",
+        viewAll: false,
+      };
+      updateFilterControls(getFilteredItems(state.filterDraft).length);
+    });
     if (els.undoToastBtn) {
       els.undoToastBtn.addEventListener("click", () => {
         if (!lastResetSnapshot) return;

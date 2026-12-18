@@ -1245,6 +1245,19 @@ dialog.sheet {
   box-shadow: var(--shadow-sheet);
 }
 
+dialog#filters-dialog {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  border-radius: 0;
+}
+
+dialog#filters-dialog .sheet-grab {
+  display: none;
+}
+
 .sheet__header {
   display: flex;
   justify-content: space-between;
@@ -1266,20 +1279,77 @@ dialog.sheet {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--space-4);
+  overscroll-behavior: contain;
+  padding: var(--space-3) var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: 0;
+}
+
+.filter-group {
+  border-bottom: var(--rule-hairline);
+}
+
+.filter-group__heading {
+  margin: 0;
+}
+
+.filter-group__toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 3.25rem;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  color: var(--color-ink);
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filter-group__toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
 }
 
 .filter-group__label {
-  margin: 0 0 var(--space-2);
+  flex: 0 0 auto;
+  margin: 0;
   font-family: var(--font-mono);
   font-style: normal;
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--color-muted);
+}
+
+.filter-group__summary {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 62%;
+  overflow: hidden;
+  margin-left: auto;
+  color: var(--color-ink-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filter-group__chevron {
+  flex: 0 0 auto;
+  color: var(--color-muted);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.filter-group__toggle[aria-expanded="true"] .filter-group__chevron {
+  transform: rotate(180deg);
+}
+
+.filter-group__panel {
+  padding: 0 0 var(--space-3);
 }
 
 .filter-options {
@@ -1298,6 +1368,10 @@ dialog.sheet {
 
 .sheet__footer .btn {
   flex: 1 1 auto;
+}
+
+dialog#filters-dialog .sheet__header {
+  padding-top: calc(var(--space-3) + env(safe-area-inset-top, 0px));
 }
 
 /* Viewer Sheet */
@@ -2165,6 +2239,19 @@ dialog.sheet--compact {
     max-width: 34rem;
     margin: auto;
     border-radius: var(--radius-lg);
+  }
+
+  dialog#filters-dialog {
+    width: 100%;
+    max-width: 34rem;
+    height: auto;
+    max-height: 85dvh;
+    margin: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  dialog#filters-dialog .sheet__header {
+    padding-top: var(--space-3);
   }
 
   dialog.viewer {

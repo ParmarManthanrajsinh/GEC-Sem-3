@@ -232,17 +232,41 @@
         </button>
       </header>
       <div class="sheet__body">
-        <section class="filter-group" aria-labelledby="filter-subjects-label">
-          <h3 id="filter-subjects-label" class="filter-group__label">Subject</h3>
-          <div id="filter-subjects" class="filter-options"></div>
+        <section class="filter-group">
+          <h3 class="filter-group__heading">
+            <button id="filter-subjects-toggle" class="filter-group__toggle" type="button" aria-expanded="true" aria-controls="filter-subjects-panel">
+              <span id="filter-subjects-label" class="filter-group__label">Subject</span>
+              <span id="filter-subject-summary" class="filter-group__summary">All subjects</span>
+              <span class="filter-group__chevron" aria-hidden="true">⌄</span>
+            </button>
+          </h3>
+          <div id="filter-subjects-panel" class="filter-group__panel">
+            <div id="filter-subjects" class="filter-options"></div>
+          </div>
         </section>
-        <section class="filter-group" aria-labelledby="filter-categories-label">
-          <h3 id="filter-categories-label" class="filter-group__label">Type</h3>
-          <div id="filter-categories" class="filter-options"></div>
+        <section class="filter-group">
+          <h3 class="filter-group__heading">
+            <button id="filter-categories-toggle" class="filter-group__toggle" type="button" aria-expanded="false" aria-controls="filter-categories-panel">
+              <span id="filter-categories-label" class="filter-group__label">Type</span>
+              <span id="filter-categories-summary" class="filter-group__summary">All types</span>
+              <span class="filter-group__chevron" aria-hidden="true">⌄</span>
+            </button>
+          </h3>
+          <div id="filter-categories-panel" class="filter-group__panel" hidden>
+            <div id="filter-categories" class="filter-options"></div>
+          </div>
         </section>
-        <section class="filter-group" aria-labelledby="filter-sorts-label">
-          <h3 id="filter-sorts-label" class="filter-group__label">Sort</h3>
-          <div id="filter-sorts" class="filter-options"></div>
+        <section class="filter-group">
+          <h3 class="filter-group__heading">
+            <button id="filter-sorts-toggle" class="filter-group__toggle" type="button" aria-expanded="false" aria-controls="filter-sorts-panel">
+              <span id="filter-sorts-label" class="filter-group__label">Sort</span>
+              <span id="filter-sorts-summary" class="filter-group__summary">Default order</span>
+              <span class="filter-group__chevron" aria-hidden="true">⌄</span>
+            </button>
+          </h3>
+          <div id="filter-sorts-panel" class="filter-group__panel" hidden>
+            <div id="filter-sorts" class="filter-options"></div>
+          </div>
         </section>
       </div>
       <footer class="sheet__footer">
