@@ -1,0 +1,137 @@
+/* Dark Obsidian & Crimson Theme (with Light Mode toggle) */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces & Neutrals */
+  --color-paper: #121215;
+  --color-paper-2: #19191e;
+  --color-paper-3: #202027;
+  --color-surface-hover: #24242c;
+  --color-sheet: #19191e;
+  --color-sheet-handle: #3b3b46;
+
+  /* Ink & Text */
+  --color-ink: #f3f4f6;
+  --color-ink-2: #b4b8c4;
+  --color-muted: #848895;
+  --color-neutral: #585c68;
+
+  /* Borders & Rules */
+  --color-rule: #2c2c35;
+  --color-rule-2: #23232b;
+
+  /* Primary & Accents */
+  --color-accent: #e0485c;
+  --color-accent-hover: #eb5e70;
+  --color-accent-soft: rgba(224, 72, 92, 0.14);
+  --color-accent-ink: #ffffff;
+
+  /* States & Feedback */
+  --color-focus: #e0485c;
+  --color-error: #f87171;
+  --color-error-soft: rgba(248, 113, 113, 0.14);
+  --color-success: #4ade80;
+  --color-success-soft: rgba(74, 222, 128, 0.14);
+  --color-mark: rgba(224, 72, 92, 0.28);
+  --color-warn: #fbbf24;
+  --color-warn-soft: rgba(251, 191, 36, 0.14);
+  --color-skeleton: #1e1e24;
+  --color-skeleton-hi: #2a2a33;
+  --color-scrim: rgba(0, 0, 0, 0.7);
+
+  /* Typography */
+  --font-display: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-body: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.375rem;
+  --text-display-s: clamp(1.75rem, 6vw, 2.375rem);
+
+  /* 4pt Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radii, Rules & Elevation */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --rule-hairline: 1px solid var(--color-rule);
+  --rule-subtle: 1px solid var(--color-rule-2);
+  --rule-ink: 1px solid var(--color-rule);
+  --shadow-sheet: 0 -8px 28px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-med: 220ms;
+
+  /* Layout */
+  --measure-max: 52rem;
+  --tap-min: 44px;
+  --tap-lg: 52px;
+
+  /* Syntax Highlighting (GitHub Dark) */
+  --hl-keyword: #ff7b72;
+  --hl-string: #a5d6ff;
+  --hl-number: #79c0ff;
+  --hl-comment: #8b949e;
+  --hl-fn: #d2a8ff;
+  --hl-type: #ffa657;
+  --hl-attr: #7ee787;
+  --hl-meta: #79c0ff;
+  --hl-op: #ff7b72;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-paper: #f8f9ff;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #eff4ff;
+  --color-surface-hover: #eef2f8;
+  --color-sheet: #ffffff;
+  --color-sheet-handle: #c3c6d7;
+  --color-ink: #0d1c2e;
+  --color-ink-2: #434655;
+  --color-muted: #585f67;
+  --color-neutral: #737686;
+  --color-rule: #d5dce6;
+  --color-rule-2: #e5eaf2;
+  --color-accent: #d9384e;
+  --color-accent-hover: #b8293d;
+  --color-accent-soft: rgba(217, 56, 78, 0.1);
+  --color-focus: #d9384e;
+  --color-mark: rgba(217, 56, 78, 0.18);
+  --color-skeleton: #e6ecf5;
+  --color-skeleton-hi: #f8f9ff;
+  --color-scrim: rgba(13, 28, 46, 0.45);
+  --shadow-sheet: 0 -4px 20px rgba(13, 28, 46, 0.1);
+  --shadow-card: 0 1px 3px rgba(13, 28, 46, 0.05);
+
+  /* Syntax Highlighting (GitHub Light) */
+  --hl-keyword: #cf222e;
+  --hl-string: #0a3069;
+  --hl-number: #0550ae;
+  --hl-comment: #57606a;
+  --hl-fn: #8250df;
+  --hl-type: #953800;
+  --hl-attr: #116329;
+  --hl-meta: #0550ae;
+  --hl-op: #cf222e;
+}
