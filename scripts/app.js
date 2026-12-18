@@ -1190,26 +1190,36 @@
         import(`${HLJS_BASE}/languages/makefile.min.js`),
         import(`${HLJS_BASE}/languages/bash.min.js`),
         import(`${HLJS_BASE}/languages/markdown.min.js`),
-      ]).then(([core, c, sql, py, mk, sh, md]) => {
-        const hljs = core.default;
-        hljs.registerLanguage("c", c.default);
-        hljs.registerLanguage("sql", sql.default);
-        hljs.registerLanguage("python", py.default);
-        hljs.registerLanguage("makefile", mk.default);
-        hljs.registerLanguage("bash", sh.default);
-        hljs.registerLanguage("markdown", md.default);
-        return hljs;
-      });
+      ])
+        .then(([core, c, sql, py, mk, sh, md]) => {
+          const hljs = core.default;
+          hljs.registerLanguage("c", c.default);
+          hljs.registerLanguage("sql", sql.default);
+          hljs.registerLanguage("python", py.default);
+          hljs.registerLanguage("makefile", mk.default);
+          hljs.registerLanguage("bash", sh.default);
+          hljs.registerLanguage("markdown", md.default);
+          return hljs;
+        })
+        .catch((err) => {
+          hljsPromise = null;
+          throw err;
+        });
     }
     return hljsPromise;
   }
 
   function loadMarkdownLibs() {
     if (!mdLibsPromise) {
-      mdLibsPromise = Promise.all([import(MARKED_URL), import(DOMPURIFY_URL)]).then(([m, d]) => ({
-        marked: m.marked,
-        DOMPurify: d.default,
-      }));
+      mdLibsPromise = Promise.all([import(MARKED_URL), import(DOMPURIFY_URL)])
+        .then(([m, d]) => ({
+          marked: m.marked,
+          DOMPurify: d.default,
+        }))
+        .catch((err) => {
+          mdLibsPromise = null;
+          throw err;
+        });
     }
     return mdLibsPromise;
   }
@@ -1307,9 +1317,10 @@
     codeScroll.appendChild(frag);
   }
 
-  async function renderMarkdownViewer(item, text) {
+  async function renderMarkdownViewer(item, text, shouldAbort = null) {
     els.viewerBody.innerHTML = "";
     const linesCount = text.split(/\r?\n/).length;
+    let viewToken = 0;
 
     const shell = document.createElement("div");
     shell.className = "code-viewer";
@@ -1332,13 +1343,16 @@
 
     const previewBtn = bar.querySelector('[data-md="preview"]');
     const rawBtn = bar.querySelector('[data-md="raw"]');
+    const isStale = (token) => token !== viewToken || (shouldAbort ? shouldAbort() : false);
 
     const showPreview = async () => {
+      const token = ++viewToken;
       previewBtn.setAttribute("aria-pressed", "true");
       rawBtn.setAttribute("aria-pressed", "false");
       content.innerHTML = "";
       try {
         const { marked, DOMPurify } = await loadMarkdownLibs();
+        if (isStale(token)) return;
         const rawHtml = marked.parse(text, { gfm: true, breaks: false });
         const cleanHtml = DOMPurify.sanitize(rawHtml);
 
@@ -1357,25 +1371,36 @@
         if (codeBlocks.length > 0) {
           try {
             const hljs = await loadHljs();
+            if (isStale(token)) return;
             for (const block of codeBlocks) {
-              hljs.highlightElement(block);
+              const langMatch = block.className.match(/\blanguage-([\w-]+)\b/);
+              const lang = langMatch ? langMatch[1].toLowerCase() : null;
+              if (lang && !hljs.getLanguage(lang)) continue;
+              try {
+                hljs.highlightElement(block);
+              } catch {}
             }
           } catch {}
         }
 
+        if (isStale(token)) return;
+        content.innerHTML = "";
         content.appendChild(article);
       } catch {
+        if (isStale(token)) return;
         const pre = document.createElement("pre");
         pre.className = "viewer__code";
         pre.textContent = text;
+        content.innerHTML = "";
         content.appendChild(pre);
       }
     };
 
     const showRaw = () => {
+      const token = ++viewToken;
       previewBtn.setAttribute("aria-pressed", "false");
       rawBtn.setAttribute("aria-pressed", "true");
-      renderCodeViewer(item, text, content, false);
+      renderCodeViewer(item, text, content, false, () => isStale(token));
     };
 
     previewBtn.addEventListener("click", showPreview);
@@ -1448,9 +1473,9 @@
         if (reqId !== viewerRequestId) return;
         rawText = text;
         if (item.ext === "md") {
-          await renderMarkdownViewer(item, text);
+          await renderMarkdownViewer(item, text, () => reqId !== viewerRequestId);
         } else {
-          await renderCodeViewer(item, text);
+          await renderCodeViewer(item, text, els.viewerBody, true, () => reqId !== viewerRequestId);
         }
       } catch (err) {
         if (reqId === viewerRequestId) {
@@ -1466,6 +1491,7 @@
 
   function finishCloseViewer() {
     const closedFile = state.lastFocusedId || state.activeFile;
+    viewerRequestId++;
     cleanupPdfSession();
     if (els.viewerDialog.open) {
       els.viewerDialog.close();
