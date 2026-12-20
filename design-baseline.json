@@ -1,0 +1,58 @@
+{
+  "capturedAt": "2026-12-20",
+  "target": "http://localhost:8000/",
+  "platform": "Static HTML, CSS, and JavaScript web app",
+  "viewsReviewed": [
+    "Home and subject index",
+    "Subject materials and practical folders",
+    "Filters dialog",
+    "PDF preview dialog"
+  ],
+  "preservedBehavior": [
+    "Query-string filters and subject selection",
+    "Recent material deep links",
+    "PDF open, download, share, and in-page preview",
+    "Bottom navigation and browser history"
+  ],
+  "checks": {
+    "responsiveWidths": [320, 375, 414, 768, 1280, 1920],
+    "horizontalOverflowObserved": false,
+    "visibleInteractiveTargetsAtLeast44px": true,
+    "subjectNavigationObserved": true,
+    "filterDialogObserved": true,
+    "pdfPreviewObserved": true
+  },
+  "postRedesignVerification": {
+    "responsiveWidths": [320, 375, 414, 768, 1280, 1920],
+    "horizontalOverflow": false,
+    "footerQuoteClearOfBottomNavigation": true,
+    "footerRepoLinkClearOfBottomNavigation": true,
+    "heroFitsAt1280x800": true,
+    "singleHeroSection": true,
+    "visibleHomeTargetsAtLeast44px": true,
+    "filterDialogFitsAt320px": true,
+    "searchQueryPreservedWhenClosed": true,
+    "keyboardShortcutAndEscapeObserved": true,
+    "systemThemeAndSavedOverridesObserved": true,
+    "themeColorMatchesActiveSurface": true,
+    "themeIconsMatchActiveTheme": true,
+    "clickableTextWraps": false,
+    "displayHeadingsRoman": true,
+    "progressIndicatorUsesTransform": true,
+    "increasedContrastSelectorsVerified": true,
+    "sampleTextContrastRatios": {
+      "lightPrimaryButton": 5.88,
+      "darkPrimaryButton": 7.47,
+      "lightMutedSubjectCount": 5.72,
+      "darkMutedSubjectCount": 7.48
+    },
+    "subjectDeepLinkAndPdfPreviewObserved": true
+  },
+  "knownDrift": [],
+  "notVerified": [
+    "Contrast ratios for every dynamic text and syntax-highlight token",
+    "Screen reader behavior on physical iOS and Android devices",
+    "Large text scaling on mobile browsers",
+    "PDF rendering performance on low-memory devices"
+  ]
+}

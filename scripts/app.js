@@ -69,14 +69,6 @@
     loaded: false,
   };
 
-  const SUBJECT_ICONS = {
-    DS: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`,
-    DBMS: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="14" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7h.01M8 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
-    DF: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="10" y="10" width="4" height="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
-    PS: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M18 5H7l6 7-6 7h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    PCE: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
-    IC: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9h6M9 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
-  };
   const PRACTICAL_FOLDER_DESCRIPTIONS = {
     "DS/Practical/P1": "Pointers & Stack",
     "DS/Practical/P2": "Infix, Postfix & Queue",
@@ -541,14 +533,13 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "subject-card";
-      const icon = SUBJECT_ICONS[subj.id] || SUBJECT_ICONS.IC;
       btn.innerHTML = `
-        <span class="subject-card__icon" aria-hidden="true">${icon}</span>
+        <span class="subject-card__index" aria-hidden="true">${subj.id}</span>
         <span class="subject-card__body">
           <span class="subject-card__name">${subj.name}</span>
           <span class="subject-card__code">${subj.code}</span>
         </span>
-        <span class="subject-card__count">${subj.count}</span>
+        <span class="subject-card__count">${subj.count}<span class="subject-card__count-label"> files</span></span>
         <span class="subject-card__chev" aria-hidden="true">›</span>
       `;
       btn.addEventListener("click", () => {
@@ -847,6 +838,12 @@
 
     els.filtersBadge.textContent = String(activeCount);
     els.filtersBadge.hidden = activeCount === 0;
+    els.filtersOpen.setAttribute(
+      "aria-label",
+      activeCount === 0
+        ? "Open filters"
+        : `Open filters, ${activeCount} active ${activeCount === 1 ? "filter" : "filters"}`
+    );
 
     if (els.filtersDialog.open || state.filtersBuilt) {
       const filters = state.filterDraft || state;
@@ -1072,7 +1069,7 @@
         if (session.aborted || reqId !== viewerRequestId) return;
         if (total > 0) {
           const pct = Math.min(100, Math.round((loaded / total) * 100));
-          progressBar.style.width = `${pct}%`;
+          progressBar.style.transform = `scaleX(${pct / 100})`;
           pageLabel.textContent = `${pct}%`;
           stepStream.textContent = `2. Streaming ${formatBytes(loaded)} / ${formatBytes(total)}`;
         } else {
@@ -1786,21 +1783,39 @@
   function bindEvents() {
     if (els.themeToggle) {
       const saved = window.localStorage.getItem("gec-theme");
-      if (saved === "light") document.documentElement.dataset.theme = "light";
+      const systemTheme = window.matchMedia("(prefers-color-scheme: light)");
+      const applyTheme = (theme) => {
+        if (theme === "dark") document.documentElement.dataset.theme = "dark";
+        else delete document.documentElement.dataset.theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute(
+          "content",
+          getComputedStyle(document.documentElement).getPropertyValue("--color-paper").trim()
+        );
+      };
+      if (saved === "light" || saved === "dark") {
+        applyTheme(saved);
+      } else {
+        applyTheme(systemTheme.matches ? "light" : "dark");
+      }
       const updateThemeIcon = () => {
-        const isLight = document.documentElement.dataset.theme === "light";
-        els.themeIconMoon.hidden = isLight;
-        els.themeIconSun.hidden = !isLight;
+        const isLight = document.documentElement.dataset.theme !== "dark";
+        els.themeIconMoon.toggleAttribute("hidden", !isLight);
+        els.themeIconSun.toggleAttribute("hidden", isLight);
+        els.themeToggle.setAttribute(
+          "aria-label",
+          isLight ? "Switch to dark theme" : "Switch to light theme"
+        );
       };
       updateThemeIcon();
       els.themeToggle.addEventListener("click", () => {
-        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-        if (next === "light") {
-          document.documentElement.dataset.theme = "light";
-        } else {
-          delete document.documentElement.dataset.theme;
-        }
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(next);
         window.localStorage.setItem("gec-theme", next);
+        updateThemeIcon();
+      });
+      systemTheme.addEventListener("change", (event) => {
+        if (window.localStorage.getItem("gec-theme")) return;
+        applyTheme(event.matches ? "light" : "dark");
         updateThemeIcon();
       });
     }
@@ -1808,19 +1823,31 @@
     const setSearchOpen = (open) => {
       els.searchField.hidden = !open;
       els.searchToggle.setAttribute("aria-expanded", String(open));
-      els.searchToggle.setAttribute("aria-label", open ? "Close search" : "Open search");
+      els.searchToggle.setAttribute("aria-label", `Search archive, ${open ? "close" : "open"}`);
       els.searchTab.setAttribute("aria-expanded", String(open));
       if (open) els.searchInput.focus();
     };
     const toggleSearch = () => {
-      if (!els.searchField.hidden && state.query.trim()) {
-        els.searchInput.focus();
-        return;
-      }
       setSearchOpen(els.searchField.hidden);
     };
+    const shortcutHint = els.searchToggle.querySelector(".topbar__search-kbd");
+    if (shortcutHint) {
+      shortcutHint.textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
+    }
+    els.searchToggle.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
     els.searchToggle.addEventListener("click", toggleSearch);
     els.searchTab.addEventListener("click", toggleSearch);
+    document.addEventListener("keydown", (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        if (els.filtersDialog.open || els.viewerDialog.open) return;
+        event.preventDefault();
+        setSearchOpen(true);
+      }
+      if (event.key === "Escape" && !els.searchField.hidden) {
+        setSearchOpen(false);
+        els.searchToggle.focus();
+      }
+    });
 
     const showHome = (focusSubjects = false) => {
       state.subject = "ALL";
