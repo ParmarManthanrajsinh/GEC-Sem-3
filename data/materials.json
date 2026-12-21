@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T12:50:47Z",
+  "generatedAt": "2026-12-21T14:54:06Z",
   "semester": "B.E. Semester 3 · Computer Engineering",
   "institution": "GEC Rajkot · GTU (2025–26)",
   "subjects": [
@@ -19,13 +19,13 @@
       "id": "DF",
       "name": "Digital Fundamentals",
       "code": "BE03000071",
-      "count": 15
+      "count": 16
     },
     {
       "id": "PS",
       "name": "Probability and Statistics",
       "code": "BE03000251",
-      "count": 17
+      "count": 19
     },
     {
       "id": "PCE",
@@ -351,7 +351,7 @@
       "url": "DS/Practical/P6/6.1_binary_search_tree.c",
       "ext": "c",
       "category": "Practical",
-      "sizeBytes": 2184
+      "sizeBytes": 2316
     },
     {
       "id": "DS/Practical/P6/6.2_tree_traversals.c",
@@ -364,7 +364,7 @@
       "url": "DS/Practical/P6/6.2_tree_traversals.c",
       "ext": "c",
       "category": "Practical",
-      "sizeBytes": 1916
+      "sizeBytes": 2043
     },
     {
       "id": "DS/Practical/P6/6.3_tree_applications.md",
@@ -377,7 +377,7 @@
       "url": "DS/Practical/P6/6.3_tree_applications.md",
       "ext": "md",
       "category": "Practical",
-      "sizeBytes": 2948
+      "sizeBytes": 3021
     },
     {
       "id": "DS/Practical/P7/7.1_bfs_dfs_graph.c",
@@ -390,7 +390,7 @@
       "url": "DS/Practical/P7/7.1_bfs_dfs_graph.c",
       "ext": "c",
       "category": "Practical",
-      "sizeBytes": 2335
+      "sizeBytes": 2481
     },
     {
       "id": "DS/Practical/P7/7.2_graph_applications.md",
@@ -403,7 +403,7 @@
       "url": "DS/Practical/P7/7.2_graph_applications.md",
       "ext": "md",
       "category": "Practical",
-      "sizeBytes": 3687
+      "sizeBytes": 3778
     },
     {
       "id": "DS/Practical/P8/8.1_linear_search.c",
@@ -2720,6 +2720,19 @@
       "sizeBytes": 11225
     },
     {
+      "id": "DF/DF_assignments.pdf",
+      "subject": "DF",
+      "subjectName": "Digital Fundamentals",
+      "subjectCode": "BE03000071",
+      "title": "DF assignments",
+      "filename": "DF_assignments.pdf",
+      "relPath": "DF/DF_assignments.pdf",
+      "url": "DF/DF_assignments.pdf",
+      "ext": "pdf",
+      "category": "Assignment",
+      "sizeBytes": 60142458
+    },
+    {
       "id": "DF/DF_PBL_Activities.pdf",
       "subject": "DF",
       "subjectName": "Digital Fundamentals",
@@ -2978,6 +2991,32 @@
       "ext": "xlsx",
       "category": "Practical",
       "sizeBytes": 14685
+    },
+    {
+      "id": "PS/papers/3130006-BE-SUMMER-2022.pdf",
+      "subject": "PS",
+      "subjectName": "Probability and Statistics",
+      "subjectCode": "BE03000251",
+      "title": "3130006-BE-SUMMER-2022",
+      "filename": "3130006-BE-SUMMER-2022.pdf",
+      "relPath": "PS/papers/3130006-BE-SUMMER-2022.pdf",
+      "url": "PS/papers/3130006-BE-SUMMER-2022.pdf",
+      "ext": "pdf",
+      "category": "Exam Paper",
+      "sizeBytes": 440215
+    },
+    {
+      "id": "PS/papers/3130006-BE-WINTER-2021.pdf",
+      "subject": "PS",
+      "subjectName": "Probability and Statistics",
+      "subjectCode": "BE03000251",
+      "title": "3130006-BE-WINTER-2021",
+      "filename": "3130006-BE-WINTER-2021.pdf",
+      "relPath": "PS/papers/3130006-BE-WINTER-2021.pdf",
+      "url": "PS/papers/3130006-BE-WINTER-2021.pdf",
+      "ext": "pdf",
+      "category": "Exam Paper",
+      "sizeBytes": 425654
     },
     {
       "id": "PS/Probability_and_Statistics_Academic_Strategy_and_Assessment_Plan_2026-27.pdf",
