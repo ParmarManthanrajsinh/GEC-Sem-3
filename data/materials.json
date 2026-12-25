@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T14:54:06Z",
+  "generatedAt": "2026-12-25T06:24:17Z",
   "semester": "B.E. Semester 3 · Computer Engineering",
   "institution": "GEC Rajkot · GTU (2025–26)",
   "subjects": [
@@ -13,7 +13,7 @@
       "id": "DBMS",
       "name": "Database Management System",
       "code": "BE03000091",
-      "count": 145
+      "count": 160
     },
     {
       "id": "DF",
@@ -351,7 +351,7 @@
       "url": "DS/Practical/P6/6.1_binary_search_tree.c",
       "ext": "c",
       "category": "Practical",
-      "sizeBytes": 2316
+      "sizeBytes": 2184
     },
     {
       "id": "DS/Practical/P6/6.2_tree_traversals.c",
@@ -364,7 +364,7 @@
       "url": "DS/Practical/P6/6.2_tree_traversals.c",
       "ext": "c",
       "category": "Practical",
-      "sizeBytes": 2043
+      "sizeBytes": 1916
     },
     {
       "id": "DS/Practical/P6/6.3_tree_applications.md",
@@ -377,7 +377,7 @@
       "url": "DS/Practical/P6/6.3_tree_applications.md",
       "ext": "md",
       "category": "Practical",
-      "sizeBytes": 3021
+      "sizeBytes": 2948
     },
     {
       "id": "DS/Practical/P7/7.1_bfs_dfs_graph.c",
@@ -390,7 +390,7 @@
       "url": "DS/Practical/P7/7.1_bfs_dfs_graph.c",
       "ext": "c",
       "category": "Practical",
-      "sizeBytes": 2481
+      "sizeBytes": 2335
     },
     {
       "id": "DS/Practical/P7/7.2_graph_applications.md",
@@ -403,7 +403,7 @@
       "url": "DS/Practical/P7/7.2_graph_applications.md",
       "ext": "md",
       "category": "Practical",
-      "sizeBytes": 3778
+      "sizeBytes": 3687
     },
     {
       "id": "DS/Practical/P8/8.1_linear_search.c",
@@ -757,6 +757,19 @@
       "sizeBytes": 1982287
     },
     {
+      "id": "DBMS/Material/DBMS_Unit-10.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "DBMS Unit-10",
+      "filename": "DBMS_Unit-10.pdf",
+      "relPath": "DBMS/Material/DBMS_Unit-10.pdf",
+      "url": "DBMS/Material/DBMS_Unit-10.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 6065194
+    },
+    {
       "id": "DBMS/Material/DBMS_Unit-2.pdf",
       "subject": "DBMS",
       "subjectName": "Database Management System",
@@ -835,6 +848,45 @@
       "sizeBytes": 1749001
     },
     {
+      "id": "DBMS/Material/DBMS_Unit-6.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "DBMS Unit-6",
+      "filename": "DBMS_Unit-6.pdf",
+      "relPath": "DBMS/Material/DBMS_Unit-6.pdf",
+      "url": "DBMS/Material/DBMS_Unit-6.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 2981178
+    },
+    {
+      "id": "DBMS/Material/DBMS_Unit-7.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "DBMS Unit-7",
+      "filename": "DBMS_Unit-7.pdf",
+      "relPath": "DBMS/Material/DBMS_Unit-7.pdf",
+      "url": "DBMS/Material/DBMS_Unit-7.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 8651261
+    },
+    {
+      "id": "DBMS/Material/DBMS_Unit-8.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "DBMS Unit-8",
+      "filename": "DBMS_Unit-8.pdf",
+      "relPath": "DBMS/Material/DBMS_Unit-8.pdf",
+      "url": "DBMS/Material/DBMS_Unit-8.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 2841534
+    },
+    {
       "id": "DBMS/Material/IMP_Ques/DBMS CH 1-2.pdf",
       "subject": "DBMS",
       "subjectName": "Database Management System",
@@ -885,6 +937,149 @@
       "ext": "pdf",
       "category": "Exam Paper",
       "sizeBytes": 162411
+    },
+    {
+      "id": "DBMS/Papers/3130703_04-03-2021.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "3130703 04-03-2021",
+      "filename": "3130703_04-03-2021.pdf",
+      "relPath": "DBMS/Papers/3130703_04-03-2021.pdf",
+      "url": "DBMS/Papers/3130703_04-03-2021.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 319674
+    },
+    {
+      "id": "DBMS/Papers/3130703_11-09-2021.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "3130703 11-09-2021",
+      "filename": "3130703_11-09-2021.pdf",
+      "relPath": "DBMS/Papers/3130703_11-09-2021.pdf",
+      "url": "DBMS/Papers/3130703_11-09-2021.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 282761
+    },
+    {
+      "id": "DBMS/Papers/3130703_18-01-2024.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "3130703 18-01-2024",
+      "filename": "3130703_18-01-2024.pdf",
+      "relPath": "DBMS/Papers/3130703_18-01-2024.pdf",
+      "url": "DBMS/Papers/3130703_18-01-2024.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 161449
+    },
+    {
+      "id": "DBMS/Papers/3130703_21-02-2022.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "3130703 21-02-2022",
+      "filename": "3130703_21-02-2022.pdf",
+      "relPath": "DBMS/Papers/3130703_21-02-2022.pdf",
+      "url": "DBMS/Papers/3130703_21-02-2022.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 273708
+    },
+    {
+      "id": "DBMS/Papers/3130703_24-02-2023.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "3130703 24-02-2023",
+      "filename": "3130703_24-02-2023.pdf",
+      "relPath": "DBMS/Papers/3130703_24-02-2023.pdf",
+      "url": "DBMS/Papers/3130703_24-02-2023.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 289414
+    },
+    {
+      "id": "DBMS/Papers/3130703_28-07-2023.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "3130703 28-07-2023",
+      "filename": "3130703_28-07-2023.pdf",
+      "relPath": "DBMS/Papers/3130703_28-07-2023.pdf",
+      "url": "DBMS/Papers/3130703_28-07-2023.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 94862
+    },
+    {
+      "id": "DBMS/Papers/3130703_29-06-2024.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "3130703 29-06-2024",
+      "filename": "3130703_29-06-2024.pdf",
+      "relPath": "DBMS/Papers/3130703_29-06-2024.pdf",
+      "url": "DBMS/Papers/3130703_29-06-2024.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 98642
+    },
+    {
+      "id": "DBMS/Papers/3130703_29-10-2020.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "3130703 29-10-2020",
+      "filename": "3130703_29-10-2020.pdf",
+      "relPath": "DBMS/Papers/3130703_29-10-2020.pdf",
+      "url": "DBMS/Papers/3130703_29-10-2020.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 273395
+    },
+    {
+      "id": "DBMS/Papers/3130703_29-11-2024.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "3130703 29-11-2024",
+      "filename": "3130703_29-11-2024.pdf",
+      "relPath": "DBMS/Papers/3130703_29-11-2024.pdf",
+      "url": "DBMS/Papers/3130703_29-11-2024.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 278877
+    },
+    {
+      "id": "DBMS/Papers/3130703_30-11-2019.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "3130703 30-11-2019",
+      "filename": "3130703_30-11-2019.pdf",
+      "relPath": "DBMS/Papers/3130703_30-11-2019.pdf",
+      "url": "DBMS/Papers/3130703_30-11-2019.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 486175
+    },
+    {
+      "id": "DBMS/Papers/3130703_31-05-2025.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "3130703 31-05-2025",
+      "filename": "3130703_31-05-2025.pdf",
+      "relPath": "DBMS/Papers/3130703_31-05-2025.pdf",
+      "url": "DBMS/Papers/3130703_31-05-2025.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 153522
     },
     {
       "id": "DBMS/PBL_DBMS.pdf",
