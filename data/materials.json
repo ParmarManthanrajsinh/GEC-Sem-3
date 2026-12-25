@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:24:17Z",
+  "generatedAt": "2026-12-25T16:51:22Z",
   "semester": "B.E. Semester 3 · Computer Engineering",
   "institution": "GEC Rajkot · GTU (2025–26)",
   "subjects": [
@@ -13,7 +13,7 @@
       "id": "DBMS",
       "name": "Database Management System",
       "code": "BE03000091",
-      "count": 160
+      "count": 161
     },
     {
       "id": "DF",
@@ -351,7 +351,7 @@
       "url": "DS/Practical/P6/6.1_binary_search_tree.c",
       "ext": "c",
       "category": "Practical",
-      "sizeBytes": 2184
+      "sizeBytes": 2316
     },
     {
       "id": "DS/Practical/P6/6.2_tree_traversals.c",
@@ -364,7 +364,7 @@
       "url": "DS/Practical/P6/6.2_tree_traversals.c",
       "ext": "c",
       "category": "Practical",
-      "sizeBytes": 1916
+      "sizeBytes": 2043
     },
     {
       "id": "DS/Practical/P6/6.3_tree_applications.md",
@@ -377,7 +377,7 @@
       "url": "DS/Practical/P6/6.3_tree_applications.md",
       "ext": "md",
       "category": "Practical",
-      "sizeBytes": 2948
+      "sizeBytes": 3021
     },
     {
       "id": "DS/Practical/P7/7.1_bfs_dfs_graph.c",
@@ -390,7 +390,7 @@
       "url": "DS/Practical/P7/7.1_bfs_dfs_graph.c",
       "ext": "c",
       "category": "Practical",
-      "sizeBytes": 2335
+      "sizeBytes": 2481
     },
     {
       "id": "DS/Practical/P7/7.2_graph_applications.md",
@@ -403,7 +403,7 @@
       "url": "DS/Practical/P7/7.2_graph_applications.md",
       "ext": "md",
       "category": "Practical",
-      "sizeBytes": 3687
+      "sizeBytes": 3778
     },
     {
       "id": "DS/Practical/P8/8.1_linear_search.c",
@@ -858,7 +858,7 @@
       "url": "DBMS/Material/DBMS_Unit-6.pdf",
       "ext": "pdf",
       "category": "Notes",
-      "sizeBytes": 2981178
+      "sizeBytes": 8651261
     },
     {
       "id": "DBMS/Material/DBMS_Unit-7.pdf",
@@ -871,7 +871,7 @@
       "url": "DBMS/Material/DBMS_Unit-7.pdf",
       "ext": "pdf",
       "category": "Notes",
-      "sizeBytes": 8651261
+      "sizeBytes": 1111266
     },
     {
       "id": "DBMS/Material/DBMS_Unit-8.pdf",
@@ -885,6 +885,19 @@
       "ext": "pdf",
       "category": "Notes",
       "sizeBytes": 2841534
+    },
+    {
+      "id": "DBMS/Material/DBMS_Unit-9.pdf",
+      "subject": "DBMS",
+      "subjectName": "Database Management System",
+      "subjectCode": "BE03000091",
+      "title": "DBMS Unit-9",
+      "filename": "DBMS_Unit-9.pdf",
+      "relPath": "DBMS/Material/DBMS_Unit-9.pdf",
+      "url": "DBMS/Material/DBMS_Unit-9.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 2981178
     },
     {
       "id": "DBMS/Material/IMP_Ques/DBMS CH 1-2.pdf",
