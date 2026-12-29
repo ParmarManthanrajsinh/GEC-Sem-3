@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T06:34:04Z",
+  "generatedAt": "2026-12-29T10:22:35Z",
   "semester": "B.E. Semester 3 · Computer Engineering",
   "institution": "GEC Rajkot · GTU (2025–26)",
   "subjects": [
@@ -37,7 +37,7 @@
       "id": "IC",
       "name": "Indian Constitution",
       "code": "BE03000061",
-      "count": 4
+      "count": 5
     }
   ],
   "items": [
@@ -351,7 +351,7 @@
       "url": "DS/Practical/P6/6.1_binary_search_tree.c",
       "ext": "c",
       "category": "Practical",
-      "sizeBytes": 2184
+      "sizeBytes": 2316
     },
     {
       "id": "DS/Practical/P6/6.2_tree_traversals.c",
@@ -364,7 +364,7 @@
       "url": "DS/Practical/P6/6.2_tree_traversals.c",
       "ext": "c",
       "category": "Practical",
-      "sizeBytes": 1916
+      "sizeBytes": 2043
     },
     {
       "id": "DS/Practical/P6/6.3_tree_applications.md",
@@ -377,7 +377,7 @@
       "url": "DS/Practical/P6/6.3_tree_applications.md",
       "ext": "md",
       "category": "Practical",
-      "sizeBytes": 2948
+      "sizeBytes": 3021
     },
     {
       "id": "DS/Practical/P7/7.1_bfs_dfs_graph.c",
@@ -390,7 +390,7 @@
       "url": "DS/Practical/P7/7.1_bfs_dfs_graph.c",
       "ext": "c",
       "category": "Practical",
-      "sizeBytes": 2335
+      "sizeBytes": 2481
     },
     {
       "id": "DS/Practical/P7/7.2_graph_applications.md",
@@ -403,7 +403,7 @@
       "url": "DS/Practical/P7/7.2_graph_applications.md",
       "ext": "md",
       "category": "Practical",
-      "sizeBytes": 3687
+      "sizeBytes": 3778
     },
     {
       "id": "DS/Practical/P8/8.1_linear_search.c",
@@ -3435,6 +3435,19 @@
       "sizeBytes": 436021
     },
     {
+      "id": "IC/IMPQueAns.pdf",
+      "subject": "IC",
+      "subjectName": "Indian Constitution",
+      "subjectCode": "BE03000061",
+      "title": "IMPQueAns",
+      "filename": "IMPQueAns.pdf",
+      "relPath": "IC/IMPQueAns.pdf",
+      "url": "IC/IMPQueAns.pdf",
+      "ext": "pdf",
+      "category": "Notes",
+      "sizeBytes": 291245
+    },
+    {
       "id": "IC/Indian_Constitution_Combined_Study_Notes.pdf",
       "subject": "IC",
       "subjectName": "Indian Constitution",
@@ -3445,7 +3458,7 @@
       "url": "IC/Indian_Constitution_Combined_Study_Notes.pdf",
       "ext": "pdf",
       "category": "Notes",
-      "sizeBytes": 2192284
+      "sizeBytes": 2194597
     },
     {
       "id": "IC/OneBeforeExam.pdf",
